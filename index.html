@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December in Nigeria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Raenest, personal audience: confident, warm, plain.
+   IDEA: a festival wall calendar, December pinned up with every show marked.
+   PICTURE: a large month grid in the hero, days glowing by how many events they hold; tap a day to filter.
+   COLOUR and TYPE: Cobalt ground hero, Linen page, Violet headlines, Limelight only on marked days. Inter (National 2 fallback).
+   LAYOUT: hero title + calendar, sticky filters, date-grouped list with hanging day numbers, Raenest card band, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F0E6,#24201E);--ink:light-dark(#24201E,#F4F0E6);--head:light-dark(#340A7B,#FFFFFF);
+--panel:light-dark(#FFFFFF,#2F2A27);--line:light-dark(#E2DCCD,#3D3632);--muted:light-dark(#5A524C,#C9C1B4);
+--cobalt:#4F3FD7;--violet:#340A7B;--lime:#E6FF00;--melon:#FCD1CA;--btn:light-dark(#4F3FD7,#E6FF00);--btnink:light-dark(#FFFFFF,#24201E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.006em;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* hero */
+.hero{background:var(--cobalt);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:780px;height:780px;right:-260px;top:-300px;border-radius:50%;
+background:radial-gradient(circle at 40% 45%,transparent 40%,rgba(252,209,202,.22) 47%,rgba(230,255,0,.16) 52%,transparent 60%);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.brand{margin:0 0 32px;line-height:0}.logo{height:28px;width:auto;display:block}.logo2{height:30px;width:auto;display:block;margin-bottom:30px}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:.95;letter-spacing:-.035em;margin:0 0 18px;font-weight:800;text-wrap:balance}
+.lede{font-size:18px;max-width:30em;margin:0 0 22px;color:#ECE8FF}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}
+.stats b{font-size:26px;display:block;letter-spacing:-.03em}
+/* calendar */
+.cal{background:#F4F0E6;color:#24201E;border-radius:28px;padding:clamp(14px,2.4vw,26px);box-shadow:0 30px 60px -30px rgba(20,5,60,.6)}
+.calhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.calhead strong{font-size:22px;letter-spacing:-.03em;color:#340A7B}
+.calhead span{font-size:13px;color:#5A524C}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow div{font-size:12px;color:#5A524C;text-align:center;padding-bottom:4px}
+.day{aspect-ratio:1/1;border:0;border-radius:12px;background:#fff;color:#24201E;font:600 15px Inter,sans-serif;cursor:pointer;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;min-height:36px}
+.day i{display:block;font-style:normal;font-size:11px;font-weight:500;color:#5A524C}
+.day[data-n="0"]{background:transparent;color:#9C948A;cursor:default}
+.day.hot{background:#340A7B;color:#fff}.day.hot i{color:#E6FF00}
+.day.warm{background:#4F3FD7;color:#fff}.day.warm i{color:#E6FF00}
+.day.sel{outline:3px solid #E6FF00;outline-offset:-3px;box-shadow:0 0 0 2px #24201E}
+.day.past{opacity:.45}
+.day.today::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:#FF4F40}
+.blank{visibility:hidden}
+.calkey{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#5A524C}
+.calkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+/* filters */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.barin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--bg)}
+.search{flex:1 1 200px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:16px Inter,sans-serif;padding:0 18px}
+.daypill{display:none;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.daypill.on{display:inline-flex}
+/* list */
+.list{max-width:1240px;margin:0 auto;scroll-margin-top:84px}
+.group{display:grid;grid-template-columns:110px minmax(0,1fr);gap:clamp(12px,3vw,40px);padding:26px 0;border-bottom:1px solid var(--line)}
+.dnum{font-size:56px;font-weight:800;line-height:.9;letter-spacing:-.05em;color:var(--head)}
+.dname{font-size:14px;color:var(--muted);margin-top:6px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:14px 0}
+.ev+.ev{border-top:1px dashed var(--line)}
+.ev h3{margin:0 0 4px;font-size:20px;line-height:1.15;letter-spacing:-.02em;color:var(--head)}
+.ev p{margin:0;color:var(--muted);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:14px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--melon);color:#24201E;font-weight:600;font-size:13px}
+.tag.free{background:var(--lime)}
+.tag.run{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;white-space:nowrap}
+.cta:hover{filter:brightness(1.08)}
+.note{font-size:14px;color:var(--muted);white-space:nowrap;text-align:right}
+.ev.past{opacity:.5}
+.empty{padding:48px 0;text-align:center;color:var(--muted)}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;color:var(--head);text-wrap:balance}
+.sub{color:var(--muted);max-width:40em;margin:0 0 8px}
+.tbc .ev h3{font-size:17px}
+/* raenest card band */
+.card-band{background:var(--cobalt);color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:1240px;margin:0 auto}
+.card-band h2{color:#fff;font-size:clamp(32px,4.6vw,56px)}
+.card-band p{color:#E4DDF7;font-size:18px;max-width:30em}
+.card-band .cta{background:var(--lime);color:#24201E;margin-top:18px}
+.cardimg{width:100%;max-width:380px;height:auto;justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+footer{font-size:14px;color:var(--muted)}
+footer p{max-width:60em;margin:0 0 8px}
+@media(max-width:820px){.hgrid,.cgrid{grid-template-columns:minmax(0,1fr)}.cardimg{max-width:300px}}
+@media(max-width:600px){.group{grid-template-columns:minmax(0,1fr);gap:4px}.dhead{display:flex;align-items:baseline;gap:10px}.dnum{font-size:40px}
+.ev{grid-template-columns:minmax(0,1fr)}.barin{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chip{flex:none}.search{flex:0 0 220px}.daypill{flex:none}.note{text-align:left}.cta{justify-self:start}.day{border-radius:9px;font-size:13px}.day i{font-size:10px}}
+@media(prefers-reduced-motion:no-preference){.cardimg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.cardimg:hover{transform:translateY(-6px) rotate(2deg)}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap hgrid">
+    <div>
+      <p class="brand"><svg class="logo" viewBox="0 0 491 81" height="28" role="img" aria-label="Raenest" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#logoclip)">
+<path d="M145.053 32.1279C142.997 31.586 141.085 31.2991 138.487 31.2991C130.694 31.2991 121.801 35.9687 121.801 48.7343V78.8076H105.529V15.378H121.801L121.53 29.7373C124.128 18.6132 130.965 13.1946 146.695 14.0074L145.053 32.1279Z" fill="white"/>
+<path d="M182.808 51.764C168.576 51.3496 163.11 54.9195 163.11 61.3741C163.11 65.6293 165.979 68.6573 171.174 68.6573C176.37 68.6573 182.808 65.7727 182.808 59.1907V51.7799V51.764ZM199.096 60.9597C199.096 65.4858 201.008 66.8724 203.75 66.8724C205.248 66.8724 206.347 66.458 207.574 65.9161V77.9965C205.248 79.3671 202.236 79.9249 198.411 79.9249C190.617 79.9249 185.693 76.8968 184.051 69.9004C181.039 77.7255 173.931 80.4667 165.58 80.4667C154.361 80.4667 146.838 74.0122 146.838 63.175C146.838 49.0388 158.058 41.2136 182.808 42.5842V35.8588C182.808 29.6752 179.796 26.3921 174.186 26.3921C168.576 26.3921 165.437 29.9621 165.022 36.0022L149.022 33.1176C149.978 19.6667 161.468 13.8975 175.015 13.8975C189.518 13.8975 199.096 20.0811 199.096 34.3607V60.9916V60.9597Z" fill="white"/>
+<path d="M247.625 40.3631C247.768 39.4069 247.768 38.8491 247.768 38.0363C247.768 31.3108 243.8 26.2269 236.549 26.2269C229.297 26.2269 224.245 31.7252 223.273 40.3631H247.625ZM249.41 58.6111L263.355 63.1372C260.343 75.9028 249.123 80.429 236.82 80.429C219.177 80.429 207.145 68.6196 207.145 47.8854C207.145 27.1512 218.763 13.8438 237.234 13.8438C254.605 13.8438 263.355 25.5097 263.355 41.5743C263.355 44.6024 263.084 47.6145 262.399 50.0847H222.875C223.289 60.651 228.214 67.7908 237.377 67.7908C242.987 67.7908 247.226 65.5915 249.41 58.5951" fill="white"/>
+<path d="M286.662 27.5978C290.089 18.1312 296.559 13.876 306.265 13.876C315.971 13.876 325.007 19.6452 325.007 33.7814V78.8037H308.735V39.5347C308.735 32.2514 306.281 27.7253 299.428 27.7253C292.575 27.7253 286.71 31.2952 286.71 43.3755V78.7878H270.438V15.39H286.662V27.6138V27.5978Z" fill="white"/>
+<path d="M371.613 40.3631C371.757 39.4069 371.757 38.8491 371.757 38.0363C371.757 31.3108 367.788 26.2269 360.537 26.2269C353.285 26.2269 348.233 31.7252 347.261 40.3631H371.613ZM373.398 58.6111L387.343 63.1372C384.331 75.9028 373.111 80.429 360.808 80.429C343.165 80.429 331.133 68.6196 331.133 47.8854C331.133 27.1512 342.767 13.8438 361.222 13.8438C378.594 13.8438 387.343 25.5097 387.343 41.5743C387.343 44.6024 387.072 47.6145 386.387 50.0847H346.863C347.277 60.651 352.202 67.7908 361.366 67.7908C366.975 67.7908 371.215 65.5915 373.398 58.5951" fill="white"/>
+<path d="M403.897 59.1852C405.124 66.1815 410.192 68.9387 416.615 68.9387C422.495 68.9387 426.607 66.8828 426.607 62.4841C426.607 58.3724 424.137 56.3005 417.985 54.659L408.678 52.4597C397.458 49.7185 392.534 43.5349 392.534 33.9248C392.534 18.5455 404.98 13.876 417.698 13.876C432.058 13.876 440.823 19.0874 441.907 31.4546L426.448 33.6539C425.906 28.1556 422.75 26.0997 416.87 26.0997C411.674 26.0997 408.391 28.4265 408.391 32.4108C408.391 35.9807 410.303 38.1801 415.371 39.1363L424.264 41.1922C436.568 43.9333 442.592 50.2444 442.592 61.0976C442.592 75.1063 431.372 80.4612 416.471 80.4612C401.57 80.4612 392.39 76.0625 390.207 64.2531L403.881 59.1692L403.897 59.1852Z" fill="white"/>
+<path d="M490.349 76.4662C485.424 79.0799 479.273 80.4505 472.292 80.4505C460.116 80.4505 452.323 74.5538 452.323 60.816V28.1449H443.159V15.3793H452.466V1.92839L468.738 0V15.3793H487.48V28.1449H468.611V57.2461C468.611 64.115 471.479 66.4418 476.547 66.4418C480.516 66.4418 483.799 65.1987 487.496 62.7284L490.365 76.4503L490.349 76.4662Z" fill="white"/>
+<path d="M81.5846 28.7554C81.2021 30.9388 80.6284 33.154 79.8953 35.4012C78.0147 41.1385 76.5166 46.9874 75.4807 52.932C73.871 62.1755 68.5002 69.5384 61.1692 75.1642C54.1409 80.5669 45.7261 81.7303 37.4229 80.0729C35.0801 79.6107 32.8171 78.8776 30.6337 77.9213C28.2909 76.8854 26.4422 74.973 25.486 72.5824C24.8166 70.925 23.0954 64.7573 22.6492 63.1795C22.5217 62.7173 22.952 62.303 23.3982 62.4464C23.4939 62.4783 23.5735 62.4942 23.6692 62.5261C34.5223 65.5223 51.2403 65.2354 64.3406 53.7766C67.5759 50.9398 70.4446 47.8958 72.8989 44.7562C74.8591 42.2382 75.5763 38.9551 74.8432 35.8474C73.7117 31.146 71.8151 26.4604 69.074 22.014C65.2012 15.7029 60.1333 10.6668 54.5234 7.09687C51.081 4.91349 46.6983 5.00911 43.3196 7.28811C38.1719 10.7783 33.1996 15.4798 28.8806 21.2331C21.438 31.1619 17.4856 42.1585 17.2465 51.5454C17.2306 52.0076 16.88 59.7849 19.7486 69.3472C19.8921 69.8253 19.3343 70.1918 18.9677 69.8572C14.4735 65.8729 10.6804 61.7133 7.73207 58.1434C-0.23648 48.5652 -2.26049 35.2418 2.66407 23.7352C5.72399 16.5635 11.047 10.0771 18.3462 5.5191C24.7848 1.50295 32.2593 0.243916 39.67 1.40732C45.1524 2.26793 50.7622 2.17231 56.1968 1.07265C57.9658 0.722029 59.7189 0.482973 61.4082 0.38735H61.4242C62.7151 0.307665 63.99 0.323602 65.2172 0.403287C70.8111 0.785778 75.6082 2.82573 78.8753 6.65063C83.5767 12.1171 84.262 20.1653 81.5687 28.7713" fill="white"/>
+</g>
+<defs>
+<clipPath id="logoclip">
+<rect width="490.337" height="80.7852" fill="white"/>
+</clipPath>
+</defs>
+</svg></p>
+      <h1>December in Nigeria</h1>
+      <p class="lede">Every confirmed concert, festival and carnival night across Lagos, Abuja, Calabar, Port Harcourt and beyond, with ticket links where they exist. We check for new events every day.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="cal" aria-label="December 2026 calendar">
+      <div class="calhead"><strong>December 2026</strong><span>Tap a day to filter</span></div>
+      <div class="dow"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+      <div class="days" id="days"></div>
+      <div class="calkey"><span style="--k:#4F3FD7">1 to 3 events</span><span style="--k:#340A7B">4 or more</span><span style="--k:#FF4F40">Today</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Filters">
+  <div class="barin" id="bar">
+    <span class="daypill" id="daypill"><span id="daylabel"></span><button class="chip" id="clearDay">Show all days</button></span>
+    <button class="chip" data-city="All" aria-pressed="true">All cities</button><span id="cityChips" style="display:contents"></span>
+    <button class="chip" id="freeBtn" aria-pressed="false">Free to watch</button>
+    <button class="chip" id="tixBtn" aria-pressed="false">Tickets on sale</button>
+    <input class="search" id="q" type="search" placeholder="Search artist or venue" aria-label="Search artist or venue">
+  </div>
+</nav>
+
+<main class="band" style="padding-top:8px">
+  <div class="list" id="list"><p class="empty">Loading events…</p></div>
+  <section class="list tbc" style="margin-top:48px">
+    <h2>Announced, awaiting confirmation</h2>
+    <p class="sub">These have been listed by promoters or the press, but the date or venue hasn't been confirmed yet. They move up to the main calendar once they are.</p>
+    <div id="tbc"></div>
+  </section>
+</main>
+
+<section class="card-band band">
+  <div class="cgrid">
+    <div>
+      <svg class="logo2" viewBox="0 0 491 81" height="30" role="img" aria-label="Raenest" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#logo2clip)">
+<path d="M145.053 32.1279C142.997 31.586 141.085 31.2991 138.487 31.2991C130.694 31.2991 121.801 35.9687 121.801 48.7343V78.8076H105.529V15.378H121.801L121.53 29.7373C124.128 18.6132 130.965 13.1946 146.695 14.0074L145.053 32.1279Z" fill="white"/>
+<path d="M182.808 51.764C168.576 51.3496 163.11 54.9195 163.11 61.3741C163.11 65.6293 165.979 68.6573 171.174 68.6573C176.37 68.6573 182.808 65.7727 182.808 59.1907V51.7799V51.764ZM199.096 60.9597C199.096 65.4858 201.008 66.8724 203.75 66.8724C205.248 66.8724 206.347 66.458 207.574 65.9161V77.9965C205.248 79.3671 202.236 79.9249 198.411 79.9249C190.617 79.9249 185.693 76.8968 184.051 69.9004C181.039 77.7255 173.931 80.4667 165.58 80.4667C154.361 80.4667 146.838 74.0122 146.838 63.175C146.838 49.0388 158.058 41.2136 182.808 42.5842V35.8588C182.808 29.6752 179.796 26.3921 174.186 26.3921C168.576 26.3921 165.437 29.9621 165.022 36.0022L149.022 33.1176C149.978 19.6667 161.468 13.8975 175.015 13.8975C189.518 13.8975 199.096 20.0811 199.096 34.3607V60.9916V60.9597Z" fill="white"/>
+<path d="M247.625 40.3631C247.768 39.4069 247.768 38.8491 247.768 38.0363C247.768 31.3108 243.8 26.2269 236.549 26.2269C229.297 26.2269 224.245 31.7252 223.273 40.3631H247.625ZM249.41 58.6111L263.355 63.1372C260.343 75.9028 249.123 80.429 236.82 80.429C219.177 80.429 207.145 68.6196 207.145 47.8854C207.145 27.1512 218.763 13.8438 237.234 13.8438C254.605 13.8438 263.355 25.5097 263.355 41.5743C263.355 44.6024 263.084 47.6145 262.399 50.0847H222.875C223.289 60.651 228.214 67.7908 237.377 67.7908C242.987 67.7908 247.226 65.5915 249.41 58.5951" fill="white"/>
+<path d="M286.662 27.5978C290.089 18.1312 296.559 13.876 306.265 13.876C315.971 13.876 325.007 19.6452 325.007 33.7814V78.8037H308.735V39.5347C308.735 32.2514 306.281 27.7253 299.428 27.7253C292.575 27.7253 286.71 31.2952 286.71 43.3755V78.7878H270.438V15.39H286.662V27.6138V27.5978Z" fill="white"/>
+<path d="M371.613 40.3631C371.757 39.4069 371.757 38.8491 371.757 38.0363C371.757 31.3108 367.788 26.2269 360.537 26.2269C353.285 26.2269 348.233 31.7252 347.261 40.3631H371.613ZM373.398 58.6111L387.343 63.1372C384.331 75.9028 373.111 80.429 360.808 80.429C343.165 80.429 331.133 68.6196 331.133 47.8854C331.133 27.1512 342.767 13.8438 361.222 13.8438C378.594 13.8438 387.343 25.5097 387.343 41.5743C387.343 44.6024 387.072 47.6145 386.387 50.0847H346.863C347.277 60.651 352.202 67.7908 361.366 67.7908C366.975 67.7908 371.215 65.5915 373.398 58.5951" fill="white"/>
+<path d="M403.897 59.1852C405.124 66.1815 410.192 68.9387 416.615 68.9387C422.495 68.9387 426.607 66.8828 426.607 62.4841C426.607 58.3724 424.137 56.3005 417.985 54.659L408.678 52.4597C397.458 49.7185 392.534 43.5349 392.534 33.9248C392.534 18.5455 404.98 13.876 417.698 13.876C432.058 13.876 440.823 19.0874 441.907 31.4546L426.448 33.6539C425.906 28.1556 422.75 26.0997 416.87 26.0997C411.674 26.0997 408.391 28.4265 408.391 32.4108C408.391 35.9807 410.303 38.1801 415.371 39.1363L424.264 41.1922C436.568 43.9333 442.592 50.2444 442.592 61.0976C442.592 75.1063 431.372 80.4612 416.471 80.4612C401.57 80.4612 392.39 76.0625 390.207 64.2531L403.881 59.1692L403.897 59.1852Z" fill="white"/>
+<path d="M490.349 76.4662C485.424 79.0799 479.273 80.4505 472.292 80.4505C460.116 80.4505 452.323 74.5538 452.323 60.816V28.1449H443.159V15.3793H452.466V1.92839L468.738 0V15.3793H487.48V28.1449H468.611V57.2461C468.611 64.115 471.479 66.4418 476.547 66.4418C480.516 66.4418 483.799 65.1987 487.496 62.7284L490.365 76.4503L490.349 76.4662Z" fill="white"/>
+<path d="M81.5846 28.7554C81.2021 30.9388 80.6284 33.154 79.8953 35.4012C78.0147 41.1385 76.5166 46.9874 75.4807 52.932C73.871 62.1755 68.5002 69.5384 61.1692 75.1642C54.1409 80.5669 45.7261 81.7303 37.4229 80.0729C35.0801 79.6107 32.8171 78.8776 30.6337 77.9213C28.2909 76.8854 26.4422 74.973 25.486 72.5824C24.8166 70.925 23.0954 64.7573 22.6492 63.1795C22.5217 62.7173 22.952 62.303 23.3982 62.4464C23.4939 62.4783 23.5735 62.4942 23.6692 62.5261C34.5223 65.5223 51.2403 65.2354 64.3406 53.7766C67.5759 50.9398 70.4446 47.8958 72.8989 44.7562C74.8591 42.2382 75.5763 38.9551 74.8432 35.8474C73.7117 31.146 71.8151 26.4604 69.074 22.014C65.2012 15.7029 60.1333 10.6668 54.5234 7.09687C51.081 4.91349 46.6983 5.00911 43.3196 7.28811C38.1719 10.7783 33.1996 15.4798 28.8806 21.2331C21.438 31.1619 17.4856 42.1585 17.2465 51.5454C17.2306 52.0076 16.88 59.7849 19.7486 69.3472C19.8921 69.8253 19.3343 70.1918 18.9677 69.8572C14.4735 65.8729 10.6804 61.7133 7.73207 58.1434C-0.23648 48.5652 -2.26049 35.2418 2.66407 23.7352C5.72399 16.5635 11.047 10.0771 18.3462 5.5191C24.7848 1.50295 32.2593 0.243916 39.67 1.40732C45.1524 2.26793 50.7622 2.17231 56.1968 1.07265C57.9658 0.722029 59.7189 0.482973 61.4082 0.38735H61.4242C62.7151 0.307665 63.99 0.323602 65.2172 0.403287C70.8111 0.785778 75.6082 2.82573 78.8753 6.65063C83.5767 12.1171 84.262 20.1653 81.5687 28.7713" fill="white"/>
+</g>
+<defs>
+<clipPath id="logo2clip">
+<rect width="490.337" height="80.7852" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+      <h2>One card for every ticket, ride and night out</h2>
+      <a class="cta" href="https://referral.raenest.com/WzbV/i?referral_code=raenestsocialmedia" target="_blank" rel="noopener">Get your Raenest card</a>
+    </div>
+    <img class="cardimg" src="card.webp" width="900" height="986" alt="Raenest Visa Platinum card" loading="lazy">
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p id="updated"></p>
+    <p>Event details come from organisers and Nigerian press reports. Dates, lineups and venues can change, so check with the organiser before you buy. Raenest isn't the organiser or ticket seller for these events.</p>
+  </div>
+</footer>
+
+<script type="application/json" id="seed">{"updated":"2026-12-01","events":[{"id":"lagos-biennial","start":"2026-12-01","end":"2026-12-06","title":"Lagos Biennial 2026: The Museum of Things Unseen","detail":"Contemporary art across Eko Atlantic, running since 14 Nov","venue":"Eko Atlantic City","city":"Lagos","ticketNote":"Access details at lagos-biennial.org","status":"confirmed"},{"id":"aso-oke-festival","start":"2026-12-04","end":"2026-12-05","title":"Aso-Oke Festival","detail":"A celebration of Yoruba woven cloth and fashion","venue":"J. Randle Centre","city":"Lagos","status":"confirmed"},{"id":"ef-moon-lagos","start":"2026-12-04","title":"Ef Moon Live in Lagos","detail":"Live music night, from 9pm","venue":"The Good Village, Lekki","city":"Lagos","ticket":"https://www.jetronticket.com/eefmoonliveinlagos","status":"confirmed"},{"id":"the-experience-21","start":"2026-12-04","title":"The Experience 21","detail":"The all-night gospel concert returns for its 21st edition","venue":"Tafawa Balewa Square","city":"Lagos","ticketNote":"Open to all, no ticket listed","status":"confirmed"},{"id":"victony-abuja","start":"2026-12-04","title":"Victony: The Bonfire Experience","detail":"Victony live, 9pm. Tickets from ₦18,500","venue":"Venue TBC","city":"Abuja","status":"confirmed","ticket":"https://mainlandblockparty.com/event/capital-blockparty-the-bonfire-experience/"},{"id":"ayo-maff","start":"2026-12-05","title":"Ayo Maff: The Highstar Concert","detail":"Ayo Maff's first headline concert, from 5pm","venue":"The Lekki Coliseum","city":"Lagos","status":"confirmed","ticket":"https://tix.africa/discover/ayomaff"},{"id":"red-bull-spin-it-loud","start":"2026-12-05","title":"Red Bull Spin It Loud National Final","detail":"DJs battle it out with track selection","venue":"Poolhouse Ikoyi","city":"Lagos","ticket":"https://tix.africa/discover/red-bull-spin-it-loud-national-final","status":"confirmed","soldOut":true},{"id":"simi","start":"2026-12-05","title":"Simi Live in Concert","detail":"Simi and The Banjos, 6 to 11pm. ₦30,000","venue":"Livespot Entertainment Center, Ikate, Lekki","city":"Lagos","status":"confirmed","ticket":"https://iamsimi.pv.pro/events/simi-live-lagos"},{"id":"victony-ph","start":"2026-12-05","title":"Victony: The Bonfire Experience","detail":"Victony live, 9pm. Tickets from ₦7,500","venue":"Venue TBC","city":"Port Harcourt","status":"confirmed","ticket":"https://mainlandblockparty.com/event/garden-blockparty-the-bonfire-experience/"},{"id":"abula-festival","start":"2026-12-06","title":"Abula Festival: Detty December Edition","detail":"Food and music festival","venue":"J.K. Randle Road, Onikan","city":"Lagos","ticket":"https://tix.africa/discover/abulafestivalnawoanwo","status":"confirmed"},{"id":"calabar-final-dry-run","start":"2026-12-06","title":"Carnival Calabar final dry run","detail":"The bands rehearse on the streets ahead of carnival week","venue":"Carnival route","city":"Calabar","free":true,"status":"confirmed"},{"id":"living-loud","start":"2026-12-06","title":"Living Loud, The Concert","detail":"An evening concert","venue":"Landmark Centre, Victoria Island","city":"Lagos","ticket":"https://tix.africa/discover/living-loud-the-concert","status":"confirmed"},{"id":"muson-christmas","start":"2026-12-06","title":"An Enchanted Christmas Concert","detail":"MUSON Choir and Orchestra, conducted by Sir Emeka Nwokedi, 6pm","venue":"Shell Zenith Bank Hall, MUSON Centre, Onikan","city":"Lagos","ticket":"https://eticketsolutions.com/event/ticket-group?id=20706","status":"confirmed"},{"id":"shoday-experience","start":"2026-12-06","title":"Shoday Experience","detail":"Shoday's street-pop headline show, 8pm. From ₦15,000","venue":"Balmoral Convention Centre, Federal Palace Hotel, Victoria Island","city":"Lagos","status":"confirmed","ticket":"https://tikkets.io/event/shoday-experience"},{"id":"retro-december","start":"2026-12-11","title":"Retro December","detail":"A night of classic and new-school Nigerian hits, 6pm till late","venue":"Lagos Polo Club, Ikoyi","city":"Lagos","ticket":"https://tix.africa/discover/retrodecember","status":"confirmed"},{"id":"retro-rave","start":"2026-12-11","title":"Retro Rave: Nostalgia Party","detail":"Throwback rave to end the year","venue":"Trib3 Lagos","city":"Lagos","ticket":"https://tix.africa/discover/retrorave","status":"confirmed"},{"id":"african-fashion-week","start":"2026-12-12","end":"2026-12-13","title":"African Fashion Week","detail":"Runway shows and designer showcases","venue":"J. Randle Centre","city":"Lagos","status":"confirmed","ticket":"https://www.africafashionweeknigeria.com/apply-to-attend"},{"id":"hersound-lodu","start":"2026-12-12","title":"HERSOUND LIVE presents Lodù","detail":"An afternoon live set, 2 to 5pm","venue":"The Kairos Hub","city":"Lagos","ticket":"https://www.jetronticket.com/hersoundlive","status":"confirmed"},{"id":"alo","start":"2026-12-13","title":"ÀLÓ: Once Upon a Song","detail":"Third edition: African folk music and storytelling, 7pm. From ₦40,000","venue":"Shell Hall, MUSON Centre, Onikan","city":"Lagos","status":"confirmed","ticket":"https://tix.dot360.co/event/a-lo-once-upon-a-song"},{"id":"calabar-junior-dry-run","start":"2026-12-13","title":"Carnival Calabar junior dry run","detail":"The young bands take their turn","venue":"Carnival route","city":"Calabar","free":true,"status":"confirmed"},{"id":"hymn-and-noel","start":"2026-12-13","title":"Hymn And Noel IX","detail":"A Christmas carol production","venue":"The Jewel Aeida","city":"Lagos","ticket":"https://tix.africa/discover/hymn-and-noel-viii-a-christmas-production","status":"confirmed","soldOut":true},{"id":"mayorkun-10","start":"2026-12-13","title":"10 Years, 1 Mayor","detail":"Mayorkun's 10th anniversary concert, 6 to 11:30pm","venue":"Wole Soyinka Centre (National Theatre), Iganmu","city":"Lagos","ticket":"https://www.jetronticket.com/ten-years-of-mayorkun","status":"confirmed"},{"id":"ms-dsf-litmas","start":"2026-12-13","title":"Ms DSF & Friends: Lagos LITmas Rave","detail":"Ms DSF and friends close out the year","venue":"Balmoral Convention Centre, Victoria Island","city":"Lagos","ticket":"https://tix.africa/discover/ms-dsf-friends","status":"confirmed"},{"id":"wizkid-abuja","start":"2026-12-13","title":"Live Out Loud Music Festival","detail":"Headlined by Wizkid","venue":"Eagle Square","city":"Abuja","ticket":"https://wizkid.tix.africa","status":"confirmed"},{"id":"iconiq-abuja","start":"2026-12-16","title":"ICONIQ Fest Abuja: FOLA Cloud 9","detail":"ICONIQ Fest opens in Abuja with FOLA, doors 7pm","venue":"Bali Recreational Park","city":"Abuja","ticket":"https://event.vayralconnect.com/","status":"confirmed"},{"id":"davido-oriade","start":"2026-12-17","end":"2026-12-19","title":"ORIADÉ: The Residency","detail":"Davido's 15-year celebration over three nights. Close to sold out","venue":"Wole Soyinka Centre (National Theatre), Iganmu","city":"Lagos","status":"confirmed","ticket":"https://dmwhq.com/residency"},{"id":"ef-moon-abuja","start":"2026-12-17","title":"Ef Moon Live Abuja","detail":"Live music night, from 10pm","venue":"Cage Nightclub","city":"Abuja","ticket":"https://www.jetronticket.com/efmoonliveinabuja","status":"confirmed"},{"id":"detty-dec-fest","start":"2026-12-18","end":"2026-12-30","title":"Detty December Fest","detail":"13 days, two stages: Wizkid 18 Dec, Lauryn Hill with Wyclef Jean, YG and Zion Marley 21 Dec, DJ Tunez 24 Dec, Summer Walker and Fridayy 27 Dec, Young Thug 28 Dec","venue":"Detty December Village (address TBC)","city":"Lagos","ticket":"https://tix.dot360.co/org/livespot/detty-december","status":"confirmed"},{"id":"ybnl-reunion","start":"2026-12-18","title":"YBNL: The Reunion at Future Fest","detail":"Olamide with Adekunle Gold, Fireboy DML, Lil Kesh, Young Jonn, Pheelz and DJ Enimoney","venue":"Oasis Ground, Coastal Road, Victoria Island","city":"Lagos","status":"confirmed","ticket":"https://app.futurefest.live/#/landing"},{"id":"apitainment","start":"2026-12-19","title":"Apitainment Music Festival","detail":"Headlined by Seyi Vibez, 7pm","venue":"Abuja Velodrome","city":"Abuja","status":"confirmed","ticket":"https://www.apitix.com/product/seyi-vibez-live-in-abuja/"},{"id":"dance-eko","start":"2026-12-19","title":"Dance Eko 2026","detail":"A day of dance performances and battles, from 6pm","venue":"Orange Island","city":"Lagos","status":"confirmed","ticket":"https://danceeko.com/tickets"},{"id":"iconiq-fest","start":"2026-12-19","end":"2026-12-23","title":"ICONIQ Fest","detail":"Five headline nights: BNXN, FOLA, Oxlade, Ruger, Mr P","venue":"Lekki Coliseum","city":"Lagos","ticket":"https://event.vayralconnect.com/","status":"confirmed"},{"id":"jareyy-live","start":"2026-12-19","title":"Jareyy Live in Concert 3.0","detail":"Jareyy live, from 7pm","venue":"Carizma Luxury Hotel & Suites, New Oko-Oba","city":"Lagos","ticket":"https://www.jetronticket.com/jareyy-live-concert","status":"confirmed"},{"id":"pop-up-market","start":"2026-12-19","title":"The Pop-up Market","detail":"Shopping, food and local brands","venue":"Lagos Marriott Hotel","city":"Lagos","status":"confirmed"},{"id":"roadblock","start":"2026-12-19","title":"Roadblock 2026","detail":"Afro-electronic rave with Heaven Sam, Ms. DSF and Dope Caesar. Dress code all white or all black","venue":"Balmoral Convention Centre, Federal Palace Hotel, Victoria Island","city":"Lagos","status":"confirmed","ticket":"https://roadblockng.com/tickets/lagos/","soldOut":true},{"id":"asake-money-in-lagos","start":"2026-12-20","title":"Asake: Money in Lagos","detail":"Asake performs M$NEY live to close Future Fest '26. From ₦100,000","venue":"Oasis Ground, Coastal Road, Victoria Island","city":"Lagos","status":"confirmed","ticket":"https://app.futurefest.live/#/landing"},{"id":"badagry-to-the-world","start":"2026-12-20","title":"Badagry to the World Concert","detail":"A concert celebrating Badagry's heritage","venue":"Venue TBC","city":"Lagos","status":"confirmed"},{"id":"grati2ude","start":"2026-12-20","title":"Grati2ude","detail":"Outdoor party, from 4pm","venue":"Plot 170 Reuben Okoya Crescent","city":"Abuja","ticket":"https://www.jetronticket.com/grati2ude","status":"confirmed"},{"id":"house-of-rnb","start":"2026-12-20","title":"Flytime's House of R&B","detail":"Headlined by Brandy","venue":"Eko Convention Centre","city":"Lagos","ticket":"https://cene.xyz/event-details/33a370-flytime-s-house-of-rnb-the-concert-20-december","status":"confirmed"},{"id":"jerk-x-jollof","start":"2026-12-20","title":"Jerk X Jollof & SIKA: Lagos","detail":"The Africa tour party lands in Lagos, from 11pm","venue":"Casa 45 Night Club","city":"Lagos","ticket":"https://www.jetronticket.com/jxjlagos","status":"confirmed"},{"id":"spinall","start":"2026-12-20","title":"SPINALL: Èkó Groove","detail":"SPINALL brings his Èkó Groove party, 8pm","venue":"J. Randle Centre (venue to be confirmed)","city":"Lagos","status":"confirmed","ticket":"https://www.jetronticket.com/ekogroovedec"},{"id":"waje","start":"2026-12-20","title":"Waje: The Unexpected Christmas","detail":"With the Unexpected 100 Children's Choir, from 5pm","venue":"National Theatre, Iganmu","city":"Lagos","status":"confirmed","ticket":"https://tix.africa/discover/theunexpectedchristmas"},{"id":"elite-fest","start":"2026-12-21","title":"Elite Fest","detail":"Seyi Vibez, BNXN, Blaqbonez, Oladapo and Uwa","venue":"Balmoral Convention Centre, Federal Palace Hotel, Victoria Island","city":"Lagos","status":"confirmed","ticket":"https://www.jetronticket.com/elitefest"},{"id":"rave-with-salt","start":"2026-12-21","title":"Rave With Salt","detail":"SWSLT presents a one-night rave, from 9pm","venue":"47 Ademola Street, Ikoyi","city":"Lagos","ticket":"https://www.jetronticket.com/ravewithsalt","status":"confirmed"},{"id":"rhythm-unplugged","start":"2026-12-21","title":"Coca-Cola Rhythm Unplugged","detail":"Lil Baby, Kehlani and Yung Miami","venue":"Eko Convention Centre","city":"Lagos","ticket":"https://cene.xyz/event-details/ed5bb1-coca-cola-rhythm-unplugged-21-december","status":"confirmed"},{"id":"culture-district","start":"2026-12-22","title":"Culture District","detail":"Throwback night: 2026 is the new 2016, from 8pm","venue":"Zevis Place","city":"Lagos","ticket":"https://www.jetronticket.com/culturedistrict","status":"confirmed"},{"id":"flytime-fest-day1","start":"2026-12-22","title":"Flytime Fest: Day 1","detail":"Latto, A Boogie Wit da Hoodie and Sexyy Red, 7pm","venue":"Eko Convention Centre","city":"Lagos","ticket":"https://cene.xyz/event-details/003ddf-flytime-fest-2026-day-1-22-december","status":"confirmed"},{"id":"afrojazz","start":"2026-12-23","title":"AfroJazz Fest: To the Roots","detail":"Koye Sax, Lagbaja, The Cavemen and Falana, 5 to 11:30pm","venue":"Amore Gardens, Lekki","city":"Lagos","status":"confirmed","ticket":"https://www.eventporte.com/AfroJazzFest"},{"id":"flytime-fest-day2","start":"2026-12-23","title":"Flytime Fest: Day 2","detail":"Babyface and Asa, 7pm","venue":"Eko Convention Centre","city":"Lagos","ticket":"https://cene.xyz/event-details/2df2f5-flytime-fest-day-2-5-december","status":"confirmed"},{"id":"litmas","start":"2026-12-23","title":"Litmas","detail":"Three-event rave series with an all-access pass","venue":"Victoria Island","city":"Lagos","ticket":"https://www.jetronticket.com/litmasallaccess","status":"confirmed","end":"2026-12-24"},{"id":"flytime-fest-day3","start":"2026-12-24","title":"Flytime Fest: Day 3","detail":"Wizkid and Ayra Starr, 7pm","venue":"Eko Convention Centre","city":"Lagos","ticket":"https://cene.xyz/event-details/eabac0-flytime-fest-day-3-24-december","status":"confirmed"},{"id":"flytime-circle","start":"2026-12-25","title":"Flytime Circle","detail":"Christmas Day close to Flytime's season","venue":"Eko Convention Centre","city":"Lagos","status":"confirmed","ticketNote":"Ticket link not published yet"},{"id":"adekunle-gold","start":"2026-12-26","title":"Adekunle Gold: The Greatest Showman","detail":"With the MUSON Orchestra and his 79th Element band, 6 to 11pm. Black tie","venue":"Wole Soyinka Centre (National Theatre), Iganmu","city":"Lagos","status":"confirmed","ticket":"https://www.jetronticket.com/ag-2026"},{"id":"calabar-cultural","start":"2026-12-26","title":"Cultural Carnival and Night of Kings and Queens","detail":"Carnival week opens","venue":"Carnival route","city":"Calabar","free":true,"status":"confirmed"},{"id":"surulere-block-party","start":"2026-12-26","title":"Made In Surulere and Orile Jersey Block Party","detail":"Boxing Day block party, from 9pm","venue":"National Stadium, Surulere","city":"Lagos","ticket":"https://www.jetronticket.com/madeinsurulereandorilejerseyblockparty","status":"confirmed"},{"id":"victony-lagos","start":"2026-12-26","title":"Victony: The Bonfire Experience","detail":"Victony live, 8pm","venue":"Venue TBC","city":"Lagos","status":"confirmed","ticket":"https://mainlandblockparty.com/event/island-blockparty-the-bonfire-experience/"},{"id":"calabar-junior","start":"2026-12-27","title":"Junior Carnival","detail":"Children's bands parade","venue":"Carnival route","city":"Calabar","free":true,"status":"confirmed"},{"id":"phlenjo-dsr","start":"2026-12-27","title":"Phlenjo: Detty, Sexy Rave","detail":"Phlenjo's year-end rave","venue":"Balmoral Convention Centre, Victoria Island","city":"Lagos","ticket":"https://tix.africa/discover/dsr","status":"confirmed"},{"id":"calabar-parade","start":"2026-12-28","title":"Parade of the Bands","detail":"The main event: Bayside, Seagull, Freedom, Passion 4, Calas Vegas, Masta Blasta and Diamond","venue":"Carnival route","city":"Calabar","free":true,"status":"confirmed"},{"id":"soundscape-26","start":"2026-12-28","title":"Soundscape '26","detail":"Multi-genre music experience, from 4pm","venue":"Eliel Center","city":"Jos","ticket":"https://www.jetronticket.com/soundscape26","status":"confirmed"},{"id":"calabar-bikers","start":"2026-12-29","title":"Bikers Carnival","detail":"Bikers ride the carnival route","venue":"Carnival route","city":"Calabar","free":true,"status":"confirmed"},{"id":"davido-calabar","start":"2026-12-29","title":"Davido live at Carnival Calabar","detail":"Davido headlines the stadium show","venue":"U.J. Esuene Stadium","city":"Calabar","status":"confirmed"},{"id":"llona-abuja","start":"2026-12-29","title":"Llona: On The Road","detail":"Llona live, blue carpet 5pm, show 6pm. From ₦20,000","venue":"Bali Abuja","city":"Abuja","ticket":"https://www.apitix.com/product/llona-on-the-road-abuja/","status":"confirmed"},{"id":"seyi-vibez-swaguu","start":"2026-12-29","title":"Seyi Vibez: Swaguu Live in Concert","detail":"Seyi Vibez live, 6pm. Tickets from ₦22,500","venue":"Tafawa Balewa Square","city":"Lagos","status":"confirmed","ticket":"https://mainlandblockparty.com/event/swaguu-live/"},{"id":"calabar-street-party","start":"2026-12-30","title":"Street Party and Colour Run","detail":"Carnival week closes","venue":"Calabar streets","city":"Calabar","free":true,"status":"confirmed"},{"id":"diaspora-fest","start":"2026-12-30","title":"Diaspora Fest 3.0","detail":"Featuring Shoday","venue":"Venue TBC","city":"Lagos","status":"confirmed"},{"id":"ajido-campfire","start":"2026-12-31","title":"Ajido Moohengoh Campfire Festival","detail":"A New Year's Eve campfire festival","venue":"Ajido, Badagry","city":"Lagos","status":"confirmed"},{"id":"greater-lagos-countdown","start":"2026-12-31","title":"Greater Lagos Countdown","detail":"The state's New Year's Eve concert and countdown","venue":"Tafawa Balewa Square","city":"Lagos","status":"confirmed"},{"id":"juma-jux","start":"2026-12-18","title":"Juma Jux","detail":"Listed, details awaiting confirmation","venue":"Ilubirin","city":"Lagos","status":"tbc"},{"id":"laolu","start":"2026-12-28","title":"Laolu Gbenjo: Gratitude Concert","detail":"Listed, details awaiting confirmation","venue":"The Podium, Lekki","city":"Lagos","status":"tbc"},{"id":"snazzyrogue","start":"2026-12-28","title":"Snazzyrogue: L!ve Forever 26","detail":"Listed, details awaiting confirmation","venue":"Landmark Centre","city":"Lagos","status":"tbc"}]}</script>
+<script>
+{
+const MONTH='2026-12';
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+const st={city:'All',free:false,tix:false,q:'',day:null};
+let data={updated:'',events:[]};
+const todayStr=(()=>{const d=new Date(Date.now()+60*60*1000);return d.toISOString().slice(0,10)})(); // Lagos time, UTC+1
+const dnum=s=>+s.slice(8,10);
+const covers=(e,d)=>{const a=dnum(e.start),b=dnum(e.end||e.start);return d>=a&&d<=b};
+const range=e=>e.end&&e.end!==e.start?`${dnum(e.start)}–${dnum(e.end)} Dec`:'';
+const isPast=e=>(e.end||e.start)<todayStr;
+function confirmed(){return data.events.filter(e=>e.status!=='tbc'&&e.start.startsWith(MONTH))}
+function match(e){
+  if(st.city!=='All'&&e.city!==st.city)return false;
+  if(st.free&&!e.free)return false;
+  if(st.tix&&(!safeUrl(e.ticket)||e.soldOut))return false;
+  if(st.q){const h=(e.title+' '+e.detail+' '+e.venue+' '+e.city).toLowerCase();if(!h.includes(st.q))return false}
+  return true;
+}
+function evHtml(e){
+  const url=safeUrl(e.ticket);
+  const action=e.soldOut?`<span class="note"><b>Sold out</b>${url?`<br><a href="${esc(url)}" target="_blank" rel="noopener">Ticket page</a>`:''}</span>`
+    :url?`<a class="cta" href="${esc(url)}" target="_blank" rel="noopener">Get tickets</a>`
+    :e.free?`<span class="note">Free, no ticket needed</span>`
+    :`<span class="note">${esc(e.ticketNote||'Tickets not out yet')}</span>`;
+  return `<article class="ev${isPast(e)?' past':''}"><div><h3>${esc(e.title)}</h3><p>${esc(e.detail)}</p>
+  <div class="meta"><span class="tag">${esc(e.city)}</span>${e.free?'<span class="tag free">Free</span>':''}${range(e)?`<span class="tag run">${esc(range(e))}</span>`:''}<span>${esc(e.venue)}</span></div></div>${action}</article>`;
+}
+function renderCal(){
+  const ev=confirmed();const first=new Date(2026,11,1).getDay();const lead=(first+6)%7;
+  let h='';for(let i=0;i<lead;i++)h+='<div class="blank"></div>';
+  for(let d=1;d<=31;d++){
+    const n=ev.filter(e=>covers(e,d)&&match(e)).length;
+    const ds=`${MONTH}-${String(d).padStart(2,'0')}`;
+    const cls=['day',n>=4?'hot':n>0?'warm':'',ds<todayStr?'past':'',ds===todayStr?'today':'',st.day===d?'sel':''].join(' ');
+    h+=`<button class="${cls}" data-d="${d}" data-n="${n}" ${n?'':'tabindex="-1" aria-disabled="true"'} aria-label="${d} December, ${n} event${n===1?'':'s'}">${d}${n?`<i>${n}</i>`:''}</button>`;
+  }
+  document.getElementById('days').innerHTML=h;
+}
+function renderList(){
+  const ev=confirmed().filter(match);
+  const days=st.day?[st.day]:[...new Set(ev.map(e=>dnum(e.start)))].sort((a,b)=>a-b);
+  const out=days.map(d=>{
+    const items=ev.filter(e=>st.day?covers(e,d):dnum(e.start)===d);
+    if(!items.length)return '';
+    const name=DOW[new Date(2026,11,d).getDay()];
+    return `<section class="group"><div class="dhead"><div class="dnum">${d}</div><div class="dname">${name}, Dec</div></div><div>${items.map(evHtml).join('')}</div></section>`;
+  }).join('');
+  document.getElementById('list').innerHTML=out||'<p class="empty">No events match these filters yet. Try another city or clear the search.</p>';
+  const t=data.events.filter(e=>e.status==='tbc'&&match(e)).sort((a,b)=>a.start.localeCompare(b.start));
+  document.getElementById('tbc').innerHTML=t.length?`<section class="group"><div></div><div>${t.map(e=>evHtml({...e,detail:`${dnum(e.start)} Dec. ${e.detail}`})).join('')}</div></section>`:'<p class="empty">Nothing waiting on confirmation right now.</p>';
+  const pill=document.getElementById('daypill');
+  pill.classList.toggle('on',!!st.day);
+  document.getElementById('daylabel').textContent=st.day?`Showing ${st.day} December`:'';
+}
+function renderStats(){
+  const ev=confirmed();const cities=new Set(ev.map(e=>e.city));
+  const tix=ev.filter(e=>safeUrl(e.ticket)&&!e.soldOut).length;const free=ev.filter(e=>e.free).length;
+  document.getElementById('stats').innerHTML=`<div><b>${ev.length}</b>confirmed events</div><div><b>${cities.size}</b>cities</div><div><b>${tix}</b>with ticket links</div><div><b>${free}</b>free to watch</div>`;
+  const u=data.updated?new Date(data.updated+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
+  document.getElementById('updated').textContent=u?`Last checked for new events on ${u}.`:'';
+}
+function render(){renderCal();renderList()}
+document.getElementById('days').addEventListener('click',e=>{
+  const b=e.target.closest('.day');if(!b||b.dataset.n==='0')return;
+  const d=+b.dataset.d;st.day=st.day===d?null:d;render();
+  document.getElementById('list').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+document.getElementById('bar').addEventListener('click',e=>{
+  const c=e.target.closest('[data-city]');
+  if(c){st.city=c.dataset.city;document.querySelectorAll('[data-city]').forEach(x=>x.setAttribute('aria-pressed',x===c));render();return}
+  if(e.target.id==='freeBtn'){st.free=!st.free;e.target.setAttribute('aria-pressed',st.free);render()}
+  if(e.target.id==='tixBtn'){st.tix=!st.tix;e.target.setAttribute('aria-pressed',st.tix);render()}
+  if(e.target.id==='clearDay'){st.day=null;render()}
+});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();render()});
+function renderChips(){const n={};confirmed().forEach(e=>n[e.city]=(n[e.city]||0)+1);const cs=Object.keys(n).sort((a,b)=>n[b]-n[a]);if(st.city!=='All'&&!cs.includes(st.city))st.city='All';document.getElementById('cityChips').innerHTML=cs.map(c=>`<button class="chip" data-city="${esc(c)}" aria-pressed="${st.city===c}">${esc(c)}</button>`).join('');document.querySelector('[data-city="All"]').setAttribute('aria-pressed',st.city==='All')}
+function load(d){if(d&&Array.isArray(d.events)){data=d;renderStats();renderChips();render()}}
+try{load(JSON.parse(document.getElementById('seed').textContent))}catch(_){}
+fetch('events.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(load)
+  .catch(()=>{if(!data.events.length)document.getElementById('list').innerHTML='<p class="empty">We couldn’t load the calendar just now. Refresh the page to try again.</p>'});
+}
+</script>
+</body>
+</html>
