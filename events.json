@@ -10,7 +10,33 @@
    "venue": "Eko Atlantic City",
    "city": "Lagos",
    "ticketNote": "Access details at lagos-biennial.org",
-   "status": "confirmed"
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "abuja-xmas-fair",
+   "start": "2026-12-01",
+   "end": "2026-12-03",
+   "title": "Abuja Xmas Fair 2026",
+   "detail": "Christmas shopping, food and fun, running since 27 Nov. Free entry",
+   "venue": "Old Parade Ground, Area 10",
+   "city": "Abuja",
+   "free": true,
+   "info": "https://www.visitabuja.org/event/abuja-xmas-fair-2026/",
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "kids-mega-funfair-ikorodu",
+   "start": "2026-12-01",
+   "title": "Kids Mega Funfair and Christmas Tradefair",
+   "detail": "Rides, games and a Christmas market for children, from 10am",
+   "venue": "Captain Bar Football Field, Eyinle Lucky Fiber, Ikorodu",
+   "city": "Lagos",
+   "ticketNote": "₦2,500 early bird, ₦5,000 at the gate",
+   "info": "https://allevents.in/lagos/kids-mega-funfair-and-christmas-tradefair",
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "aso-oke-festival",
@@ -20,7 +46,8 @@
    "detail": "A celebration of Yoruba woven cloth and fashion",
    "venue": "J. Randle Centre",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "ef-moon-lagos",
@@ -94,6 +121,49 @@
    "ticket": "https://mainlandblockparty.com/event/garden-blockparty-the-bonfire-experience/"
   },
   {
+   "id": "kerrygold-christmas-fest",
+   "start": "2026-12-05",
+   "title": "Kerrygold Milk & Magic Christmas Fest",
+   "detail": "Santa's Grotto, games and treats for the whole family",
+   "venue": "Ikeja City Mall",
+   "city": "Lagos",
+   "free": true,
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "st-gregorys-funfair",
+   "start": "2026-12-05",
+   "title": "St Gregory's College Christmas Funfair",
+   "detail": "Games, funfair attractions, food and music, 10am to 4pm",
+   "venue": "18/19 St Gregory's College Road, Ikoyi",
+   "city": "Lagos",
+   "ticket": "https://tix.africa/discover/st-gregory-s-college-christmas-funfair",
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "green-gardens-carnival",
+   "start": "2026-12-05",
+   "title": "Green Gardens Carnival 2026",
+   "detail": "A day carnival from 11am",
+   "venue": "Green Gardens & Events Complex",
+   "city": "Abuja",
+   "info": "https://www.visitabuja.org/event/green-gardens-carnival-2026/",
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "sandralia-family-fun",
+   "start": "2026-12-05",
+   "title": "Family Fun and Olympics at Sandralia Christmas Village",
+   "detail": "Games and friendly contests for parents and kids at the Christmas village, open since 1 Dec",
+   "venue": "Sandralia Hotel",
+   "city": "Abuja",
+   "status": "confirmed",
+   "family": true
+  },
+  {
    "id": "abula-festival",
    "start": "2026-12-06",
    "title": "Abula Festival: Detty December Edition",
@@ -111,7 +181,8 @@
    "venue": "Carnival route",
    "city": "Calabar",
    "free": true,
-   "status": "confirmed"
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "living-loud",
@@ -131,7 +202,8 @@
    "venue": "Shell Zenith Bank Hall, MUSON Centre, Onikan",
    "city": "Lagos",
    "ticket": "https://eticketsolutions.com/event/ticket-group?id=20706",
-   "status": "confirmed"
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "shoday-experience",
@@ -142,6 +214,28 @@
    "city": "Lagos",
    "status": "confirmed",
    "ticket": "https://tikkets.io/event/shoday-experience"
+  },
+  {
+   "id": "daystar-christmas-concert",
+   "start": "2026-12-06",
+   "title": "Daystar Christmas Concert",
+   "detail": "Carols and Christmas music, 5pm",
+   "venue": "Daystar Christian Centre, Oregun, Ikeja",
+   "city": "Lagos",
+   "free": true,
+   "info": "https://allevents.in/lagos/daystar-christmas-concert/200031042647556",
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "nta2-childrens-party",
+   "start": "2026-12-10",
+   "title": "Children's Grand Christmas Party",
+   "detail": "A Christmas party for kids, from 10am",
+   "venue": "NTA2, Ahmadu Bello Way, Victoria Island",
+   "city": "Lagos",
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "retro-december",
@@ -202,7 +296,8 @@
    "venue": "Carnival route",
    "city": "Calabar",
    "free": true,
-   "status": "confirmed"
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "hymn-and-noel",
@@ -213,7 +308,8 @@
    "city": "Lagos",
    "ticket": "https://tix.africa/discover/hymn-and-noel-viii-a-christmas-production",
    "status": "confirmed",
-   "soldOut": true
+   "soldOut": true,
+   "family": true
   },
   {
    "id": "mayorkun-10",
@@ -281,11 +377,12 @@
    "start": "2026-12-18",
    "end": "2026-12-30",
    "title": "Detty December Fest",
-   "detail": "13 days, two stages: Wizkid 18 Dec, Lauryn Hill with Wyclef Jean, YG and Zion Marley 21 Dec, DJ Tunez 24 Dec, Summer Walker and Fridayy 27 Dec, Young Thug 28 Dec",
+   "detail": "13 days, two stages: Wizkid 18 Dec, Lauryn Hill with Wyclef Jean, YG and Zion Marley 21 Dec, DJ Tunez 24 Dec, Summer Walker and Fridayy 27 Dec, Young Thug 28 Dec. The Seasonal Magic area has a Christmas grotto, a giant tree and an ice rink",
    "venue": "Detty December Village (address TBC)",
    "city": "Lagos",
    "ticket": "https://tix.dot360.co/org/livespot/detty-december",
-   "status": "confirmed"
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "ybnl-reunion",
@@ -359,6 +456,17 @@
    "soldOut": true
   },
   {
+   "id": "gingerbread-house",
+   "start": "2026-12-19",
+   "title": "Build a Gingerbread House",
+   "detail": "A hands-on family session with SipandPaint.NG, 1 to 6pm",
+   "venue": "32 Musa Yar'Adua Street, Victoria Island",
+   "city": "Lagos",
+   "info": "https://allevents.in/lagos/build-a-gingerbread-house-with-sipandpaintng-family-friendly-in-lagos/100001989728629894",
+   "status": "confirmed",
+   "family": true
+  },
+  {
    "id": "asake-money-in-lagos",
    "start": "2026-12-20",
    "title": "Asake: Money in Lagos",
@@ -425,7 +533,8 @@
    "venue": "National Theatre, Iganmu",
    "city": "Lagos",
    "status": "confirmed",
-   "ticket": "https://tix.africa/discover/theunexpectedchristmas"
+   "ticket": "https://tix.africa/discover/theunexpectedchristmas",
+   "family": true
   },
   {
    "id": "elite-fest",
@@ -509,6 +618,17 @@
    "end": "2026-12-24"
   },
   {
+   "id": "abuja-continental-wonderland",
+   "start": "2026-12-23",
+   "end": "2026-12-27",
+   "title": "Christmas Wonderland Village",
+   "detail": "Santa's house, bouncing castles, mascots and games. ₦7,000 per person",
+   "venue": "Abuja Continental Hotel",
+   "city": "Abuja",
+   "status": "confirmed",
+   "family": true
+  },
+  {
    "id": "flytime-fest-day3",
    "start": "2026-12-24",
    "title": "Flytime Fest: Day 3",
@@ -529,6 +649,19 @@
    "ticketNote": "Ticket link not published yet"
   },
   {
+   "id": "night-in-bethlehem",
+   "start": "2026-12-25",
+   "end": "2026-12-27",
+   "title": "A Night in Bethlehem",
+   "detail": "A free Christmas experience, 11am to 7pm. Register ahead",
+   "venue": "Eridan Space, QMB Builder's Mart Road, Ikate, Lekki",
+   "city": "Lagos",
+   "free": true,
+   "ticket": "https://www.eventbrite.com/e/night-in-bethlehem-lekki-tickets-2003440528552",
+   "status": "confirmed",
+   "family": true
+  },
+  {
    "id": "adekunle-gold",
    "start": "2026-12-26",
    "title": "Adekunle Gold: The Greatest Showman",
@@ -546,7 +679,8 @@
    "venue": "Carnival route",
    "city": "Calabar",
    "free": true,
-   "status": "confirmed"
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "surulere-block-party",
@@ -576,7 +710,8 @@
    "venue": "Carnival route",
    "city": "Calabar",
    "free": true,
-   "status": "confirmed"
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "phlenjo-dsr",
@@ -596,7 +731,8 @@
    "venue": "Carnival route",
    "city": "Calabar",
    "free": true,
-   "status": "confirmed"
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "soundscape-26",
@@ -616,7 +752,8 @@
    "venue": "Carnival route",
    "city": "Calabar",
    "free": true,
-   "status": "confirmed"
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "davido-calabar",
@@ -655,7 +792,8 @@
    "venue": "Calabar streets",
    "city": "Calabar",
    "free": true,
-   "status": "confirmed"
+   "status": "confirmed",
+   "family": true
   },
   {
    "id": "diaspora-fest",
