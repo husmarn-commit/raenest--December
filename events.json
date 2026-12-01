@@ -52,8 +52,8 @@
    "id": "ke-dezemba",
    "start": "2026-12-03",
    "title": "Ke Dezemba",
-   "detail": "Kick-off December groove",
-   "venue": "Venue on ticket page",
+   "detail": "Groove Station opens Lagos in December with amapiano and 3-step, 9pm",
+   "venue": "Location shared with ticket holders",
    "city": "Lagos",
    "status": "confirmed",
    "ticket": "https://www.jetronticket.com/ke-dezemba"
@@ -67,7 +67,8 @@
    "venue": "J. Randle Centre",
    "city": "Lagos",
    "status": "confirmed",
-   "family": true
+   "family": true,
+   "ticket": "https://www.eventbrite.com/e/aso-oke-fest-2026-tickets-2004472781047"
   },
   {
    "id": "ef-moon-lagos",
@@ -162,12 +163,14 @@
    "id": "kerrygold-christmas-fest",
    "start": "2026-12-05",
    "title": "Kerrygold Milk & Magic Christmas Fest",
-   "detail": "Santa's Grotto, games and treats for the whole family",
+   "detail": "Santa's Grotto, games and treats for the whole family. Registration is now full",
    "venue": "Ikeja City Mall",
    "city": "Lagos",
    "free": true,
    "status": "confirmed",
-   "family": true
+   "family": true,
+   "ticket": "https://milkandmagicfest.com/",
+   "soldOut": true
   },
   {
    "id": "st-gregorys-funfair",
@@ -205,28 +208,32 @@
    "id": "wear-nigeria",
    "start": "2026-12-05",
    "title": "Wear Nigeria",
-   "detail": "On the Lagos State December 2026 calendar",
-   "venue": "Lagos Oriental Hotel, Victoria Island",
+   "detail": "Nigerian fashion, textiles and culture, 5 to 9pm",
+   "venue": "The Grand Ballroom, Lagos Oriental Hotel",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://tix.africa/discover/wear-nigeria-2026"
   },
   {
    "id": "raveoween-5",
    "start": "2026-12-05",
-   "title": "Raveoween",
-   "detail": "Rave night (also on 28 Dec)",
+   "title": "Raveoween: Blind Rave II",
+   "detail": "Edition XX of the underground electronic rave, 10pm",
    "venue": "Venue to be announced",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://raveoween.com/events/blind-rave-ii"
   },
   {
    "id": "v8-evening",
    "start": "2026-12-05",
-   "title": "V8 (Evening)",
-   "detail": "Evening rave session",
-   "venue": "Venue to be announced",
+   "title": "Euphoria: V8 by The Group Collective",
+   "detail": "22 hours on one beach, from 2pm",
+   "venue": "Beach venue, details on ticket page",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "end": "2026-12-06",
+   "ticket": "https://www.clooza.com/en/events/THEGROUPCOLLECTIVE"
   },
   {
    "id": "abula-festival",
@@ -293,15 +300,6 @@
    "family": true
   },
   {
-   "id": "v8-morning",
-   "start": "2026-12-06",
-   "title": "V8 (Morning)",
-   "detail": "Morning rave session",
-   "venue": "Venue to be announced",
-   "city": "Lagos",
-   "status": "confirmed"
-  },
-  {
    "id": "mainland-house-sunday-service",
    "start": "2026-12-06",
    "title": "Mainland House x Sunday Service",
@@ -314,20 +312,20 @@
    "id": "obis-house",
    "start": "2026-12-07",
    "title": "Obi's House",
-   "detail": "Sunday fun at the theme park, also on 14, 21 and 28 Dec",
+   "detail": "Obi's House party on Sundays in December: 7, 14, 21 and 28 Dec",
    "venue": "Hakuna Matata Theme Park",
    "city": "Lagos",
-   "status": "confirmed",
-   "family": true
+   "status": "confirmed"
   },
   {
    "id": "carpe-diem",
    "start": "2026-12-09",
-   "title": "Carpe Diem",
-   "detail": "Rave night",
-   "venue": "Venue to be announced",
+   "title": "Carpe Diem: The End of the Year Rave",
+   "detail": "6pm to 5am. Early bird ₦5,000",
+   "venue": "Sabor Lagos, 134 Ahmadu Bello Way, Victoria Island",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://carpediemfellowship.com/tickets"
   },
   {
    "id": "nta2-childrens-party",
@@ -373,28 +371,32 @@
    "id": "lagos-feat-paris",
    "start": "2026-12-11",
    "title": "Lagos feat. Paris",
-   "detail": "On the Lagos State December 2026 calendar",
+   "detail": "Afrobeats concert with headliners from Nigeria and France. From ₦39,500",
    "venue": "J. Randle Centre",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://lagosfeatparis.com/tickets"
   },
   {
    "id": "klub-aniko",
    "start": "2026-12-11",
    "title": "Klub Aniko",
-   "detail": "DJ Aniko's club night",
+   "detail": "GroupTherapy's Klub Aniko night, 9pm to 6am",
    "venue": "Venue to be announced",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://tix.africa/discover/klub-aniko",
+   "soldOut": true
   },
   {
    "id": "groove-district",
    "start": "2026-12-11",
    "title": "Groove District",
-   "detail": "Rave night",
+   "detail": "A Groove Station night of amapiano, 3-step and afrotech",
    "venue": "Venue to be announced",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://faaji.app/party/pay/6afb15c8c4c3dc001510d854"
   },
   {
    "id": "african-fashion-week",
@@ -530,19 +532,22 @@
    "id": "soakathon-14",
    "start": "2026-12-14",
    "title": "Soakathon",
-   "detail": "Rave night (also on 21 and 28 Dec)",
-   "venue": "Venue to be announced",
+   "detail": "Soakathon Day 1, the mainland edition, from 8pm",
+   "venue": "Edmark Food Court, Aromire Street, Ikeja",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://www.tiquelle.com/events/soakathon-2026",
+   "soldOut": true
   },
   {
    "id": "plug-gabzy",
    "start": "2026-12-15",
-   "title": "The Plug x Mainland Block Party: Gabzy",
-   "detail": "Gabzy headlines a December series night",
-   "venue": "Venue to be announced",
+   "title": "The Gabzy Experience",
+   "detail": "Gabzy live, 6pm. Presented by The Plug. From ₦60,000",
+   "venue": "The Jewel Aeida, Lekki",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://events.plugglobal.com/event/gabzy/"
   },
   {
    "id": "future-fest-15",
@@ -557,11 +562,12 @@
   {
    "id": "black-haus",
    "start": "2026-12-15",
-   "title": "Black Haus",
+   "title": "Blac Haus: The Frequency",
    "detail": "Rave night",
-   "venue": "Venue to be announced",
+   "venue": "Muri Okunola Park, Victoria Island",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://www.theblachaus.com/"
   },
   {
    "id": "iconiq-abuja",
@@ -574,22 +580,14 @@
    "status": "confirmed"
   },
   {
-   "id": "plug-naeto-c",
-   "start": "2026-12-16",
-   "title": "The Plug x Mainland Block Party: Naeto C",
-   "detail": "Naeto C headlines a December series night",
-   "venue": "Venue to be announced",
-   "city": "Lagos",
-   "status": "confirmed"
-  },
-  {
    "id": "retrospective-26",
    "start": "2026-12-16",
-   "title": "Retrospective 26",
-   "detail": "On the Lagos State December 2026 calendar",
+   "title": "Retrospective '26",
+   "detail": "The Plug's Retrospective night, 6 to 11:30pm. From ₦50,000",
    "venue": "Hard Rock Cafe, Oniru",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://events.plugglobal.com/event/retrospective/"
   },
   {
    "id": "davido-oriade",
@@ -626,19 +624,21 @@
    "id": "dance-eko-welcome-groove",
    "start": "2026-12-17",
    "title": "Dance Èkó Welcome Groove",
-   "detail": "Warm-up party ahead of Dance Èkó",
+   "detail": "Groove Station's warm-up for Dance Èkó",
    "venue": "Venue to be announced",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "info": "https://www.groovestation.xyz/"
   },
   {
    "id": "lumo",
    "start": "2026-12-17",
-   "title": "Lumo",
-   "detail": "Rave night",
-   "venue": "Venue to be announced",
+   "title": "Lumo: Go Gqom or Go Home",
+   "detail": "A gqom night 10 floors up",
+   "venue": "Vertigo Lagos",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://popouttickets.com/events/lumo"
   },
   {
    "id": "detty-dec-fest",
@@ -663,22 +663,14 @@
    "ticket": "https://app.futurefest.live/#/landing"
   },
   {
-   "id": "blakdave-friends-18",
-   "start": "2026-12-18",
-   "title": "Blak Dave & Friends",
-   "detail": "Blak Dave and guests (also on 25 Dec)",
-   "venue": "Venue to be announced",
-   "city": "Lagos",
-   "status": "confirmed"
-  },
-  {
    "id": "mutual-friends",
    "start": "2026-12-18",
-   "title": "Mutual Friends",
-   "detail": "Rave night",
-   "venue": "Venue to be announced",
+   "title": "Mutual Friends: Second Mix",
+   "detail": "9pm to 5am. From ₦5,550",
+   "venue": "The Good Village, Lekki",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://getbookt.io/events/mutual-friends-second-mix"
   },
   {
    "id": "apitainment",
@@ -726,10 +718,11 @@
    "id": "pop-up-market",
    "start": "2026-12-19",
    "title": "The Pop-up Market",
-   "detail": "Shopping, food and local brands",
+   "detail": "Shop local creative brands, 10am to 6pm. Free guest registration",
    "venue": "Lagos Marriott Hotel",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://kojegroup.com/events/the-pop-up-market"
   },
   {
    "id": "roadblock",
@@ -793,6 +786,16 @@
    "status": "confirmed"
   },
   {
+   "id": "black-coffee-this-is-me",
+   "start": "2026-12-19",
+   "title": "THIS IS ME: Black Coffee",
+   "detail": "12-hour Afrohouse party with Black Coffee, Caiiro b2b Enoo Napa, Massuma and more",
+   "venue": "Venue to be announced",
+   "city": "Lagos",
+   "status": "confirmed",
+   "info": "https://ra.co/news/86343"
+  },
+  {
    "id": "asake-money-in-lagos",
    "start": "2026-12-20",
    "title": "Asake: Money in Lagos",
@@ -809,7 +812,8 @@
    "detail": "A concert celebrating Badagry's heritage",
    "venue": "Badagry Grammar School",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://badagrytotheworld.com/tickets/"
   },
   {
    "id": "grati2ude",
@@ -866,10 +870,11 @@
    "id": "next-chapter-zuma",
    "start": "2026-12-20",
    "title": "Next Chapter Launch Party",
-   "detail": "On the Lagos State December 2026 calendar",
+   "detail": "Party with top DJs, 9pm to 4am. Early bird ₦12,000",
    "venue": "Zuma Lagos",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://popouttickets.com/events/nxc"
   },
   {
    "id": "sunday-at-ilashe",
@@ -893,10 +898,11 @@
    "id": "groove-station-afters",
    "start": "2026-12-20",
    "title": "Groove Station x Dance Èkó Afters",
-   "detail": "The Dance Èkó after-party",
+   "detail": "Groove Station's Dance Èkó after-party",
    "venue": "Venue to be announced",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "info": "https://www.groovestation.xyz/"
   },
   {
    "id": "elite-fest",
@@ -932,10 +938,11 @@
    "id": "soakathon-21",
    "start": "2026-12-21",
    "title": "Soakathon",
-   "detail": "Rave night",
-   "venue": "Venue to be announced",
+   "detail": "Soakathon Day 2: Underground Takeover, from 8pm. Presale ₦12,500",
+   "venue": "Queens Park Event Centre, Oniru, Victoria Island",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://www.tiquelle.com/events/soakathon-2026-day-2"
   },
   {
    "id": "culture-district",
@@ -981,7 +988,7 @@
    "id": "litmas",
    "start": "2026-12-23",
    "title": "Litmas",
-   "detail": "Three-event rave series with an all-access pass",
+   "detail": "Litmas 2.0: Cafe Riddim and House of Assembly on 23 Dec, Insert Nights on 24 Dec. All-access pass",
    "venue": "Victoria Island",
    "city": "Lagos",
    "ticket": "https://www.jetronticket.com/litmasallaccess",
@@ -1012,10 +1019,11 @@
    "id": "eko-miami-beach",
    "start": "2026-12-23",
    "title": "Eko Miami Beach Party",
-   "detail": "Beach party at Ilashe",
+   "detail": "Beach party with return boat ride, 12 to 8pm",
    "venue": "Ilashe Beach",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://www.jetronticket.com/dettytoursekomiami"
   },
   {
    "id": "ariya-village",
@@ -1041,20 +1049,22 @@
   {
    "id": "house-of-assembly",
    "start": "2026-12-23",
-   "title": "House Of Assembly (Night)",
-   "detail": "Night session",
+   "title": "House Of Assembly (Litmas)",
+   "detail": "Part of Litmas 2.0: Nigerian dance music from homegrown DJs, night session",
    "venue": "Venue to be announced",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://www.litmasfest.com/"
   },
   {
    "id": "cafe-riddim",
    "start": "2026-12-23",
-   "title": "Cafe Riddim (Sunset)",
-   "detail": "Sunset session",
+   "title": "Cafe Riddim: Sounds of Sunset (Litmas)",
+   "detail": "Part of Litmas 2.0: a daytime tropical house rave",
    "venue": "Venue to be announced",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://www.litmasfest.com/"
   },
   {
    "id": "flytime-fest-day3",
@@ -1097,10 +1107,11 @@
    "id": "christmas-groove",
    "start": "2026-12-24",
    "title": "Christmas Groove",
-   "detail": "Christmas Eve party",
+   "detail": "Groove Station's Christmas Eve night, with Litmas",
    "venue": "Venue to be announced",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://www.litmasfest.com/"
   },
   {
    "id": "flytime-circle",
@@ -1129,10 +1140,11 @@
    "id": "tungba-christmas",
    "start": "2026-12-25",
    "title": "Tungba Christmas",
-   "detail": "Christmas Day at the Detty December Village",
+   "detail": "A modern owambe on Christmas Day, 6pm. From ₦25,000",
    "venue": "Detty December Village (address TBC)",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://tix.dot360.co/event/detty-december-festival-christmas-eve-special-copy"
   },
   {
    "id": "lagos-rise-festival",
@@ -1148,10 +1160,11 @@
    "id": "blakdave-friends-25",
    "start": "2026-12-25",
    "title": "Blak Dave & Friends",
-   "detail": "Christmas Day edition",
+   "detail": "The national tour lands in Lagos, doors 9pm. Early bird ₦7,500",
    "venue": "Venue to be announced",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://bdaf.live/lagos/"
   },
   {
    "id": "gravity-sunday-service",
@@ -1215,20 +1228,22 @@
   {
    "id": "woza-district",
    "start": "2026-12-26",
-   "title": "Woza District",
-   "detail": "Rave night",
-   "venue": "Venue to be announced",
+   "title": "Woza District: Lagos Debut",
+   "detail": "WOZA UK x Amapiano District with DJ Phaphane, 10pm to 5am",
+   "venue": "Queens Park Events Centre, Oniru",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://www.fatsoma.com/e/u7zu5s71/woza-district-dj-phaphane-headlining"
   },
   {
    "id": "element-house",
    "start": "2026-12-26",
-   "title": "Element House",
+   "title": "Element House: The Closing Party",
    "detail": "Spektrum's house music rave",
-   "venue": "Venue to be announced",
+   "venue": "Whitestone Event Centre",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://spektrum.live/events/element-house-the-closing-party-2026-12-26"
   },
   {
    "id": "calabar-junior",
@@ -1294,28 +1309,31 @@
    "id": "drunch-in-the-city",
    "start": "2026-12-28",
    "title": "Drunch in the City",
-   "detail": "On the Lagos State December 2026 calendar",
-   "venue": "Leisure Park Event Centre, Lekki",
+   "detail": "Fashion and culture day party, 3 to 11pm",
+   "venue": "The Leisure Park Event Centre, Lekki",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://www.jetronticket.com/drunchinthecity"
   },
   {
    "id": "raveoween-28",
    "start": "2026-12-28",
-   "title": "Raveoween",
-   "detail": "Rave night",
+   "title": "Raveoween: Kolours Extended II",
+   "detail": "Edition XXI, 9pm. Location announced closer to the day",
    "venue": "Venue to be announced",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://raveoween.com/events/kolours-extended-ii"
   },
   {
    "id": "soakathon-28",
    "start": "2026-12-28",
    "title": "Soakathon",
-   "detail": "Rave night",
-   "venue": "Venue to be announced",
+   "detail": "Soakathon Day 3: End Game, from 8pm. Presale ₦12,500",
+   "venue": "Queens Park Event Centre, Oniru, Victoria Island",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://www.tiquelle.com/events/soakathon-2026-day-3"
   },
   {
    "id": "calabar-bikers",
@@ -1372,10 +1390,12 @@
    "id": "diaspora-fest",
    "start": "2026-12-30",
    "title": "Diaspora Fest 3.0",
-   "detail": "Featuring Shoday",
+   "detail": "Featuring Shoday. Beach party from noon into the night",
    "venue": "Voda Beach Club",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "end": "2026-12-31",
+   "ticket": "https://www.eventbrite.com/e/diaspora-fest-30-featuring-shoday-performing-live-tickets-2004029327666"
   },
   {
    "id": "plug-boj",
@@ -1390,10 +1410,11 @@
    "id": "ardour",
    "start": "2026-12-30",
    "title": "Ardour",
-   "detail": "Rave night",
-   "venue": "Venue to be announced",
+   "detail": "Ardour's last rave of the year. Regular from ₦21,500",
+   "venue": "Location shared closer to the day",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "ticket": "https://www.ardour.ink/tickets"
   },
   {
    "id": "ajido-campfire",
@@ -1426,10 +1447,11 @@
    "id": "new-year-groove",
    "start": "2026-12-31",
    "title": "New Year Groove",
-   "detail": "New Year's Eve party",
+   "detail": "Groove Station's New Year's Eve night",
    "venue": "Venue to be announced",
    "city": "Lagos",
-   "status": "confirmed"
+   "status": "confirmed",
+   "info": "https://www.groovestation.xyz/"
   },
   {
    "id": "cross-over-night",
