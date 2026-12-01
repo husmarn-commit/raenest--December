@@ -99,6 +99,26 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.03em;margi
 .popx{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .popbox:focus{outline:none}.popx:focus-visible,.popbox .cta:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){.pop.on .popbox{animation:popin .35s cubic-bezier(.2,.8,.2,1)}@keyframes popin{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}}
+.fab{display:none}
+.sheet{position:fixed;inset:0;z-index:40;display:none}
+.sheet.on{display:block}
+.sheetbg{position:absolute;inset:0;background:rgba(20,8,60,.45)}
+.sheetp{position:absolute;left:0;right:0;bottom:0;max-height:85vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px -20px rgba(0,0,0,.4)}
+.sheeth{display:flex;align-items:center;justify-content:space-between;padding:6px 0 12px}
+.sheeth strong{font-size:20px;color:var(--head);letter-spacing:-.02em}
+.sheetx{width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
+.sheetp .barin{flex-wrap:wrap;overflow:visible}
+.sheetp .search{order:-2;flex:1 1 100%}
+.sheetp .daypill{order:-1;flex:1 1 100%}
+.sheetgo{width:100%;margin-top:16px;border:0;cursor:pointer;font:700 16px Inter,sans-serif}
+@media(max-width:700px){
+.bar{display:none}
+.fab{display:inline-flex;align-items:center;gap:10px;position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));min-height:52px;padding:0 22px;border:0;border-radius:999px;background:var(--violet);color:#fff;font:700 16px Inter,sans-serif;box-shadow:0 14px 30px -10px rgba(20,8,60,.6);cursor:pointer;white-space:nowrap}
+.fab svg{width:18px;height:18px}
+.fab b{display:none;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--lime);color:#24201E;font-size:13px;align-items:center;justify-content:center}
+.fab b.on{display:inline-flex}
+body{padding-bottom:84px}
+}
 footer{font-size:14px;color:var(--muted)}
 footer p{max-width:60em;margin:0 0 8px}
 @media(max-width:820px){.hgrid,.cgrid{grid-template-columns:minmax(0,1fr)}.cardimg{max-width:300px}}
@@ -153,13 +173,7 @@ footer p{max-width:60em;margin:0 0 8px}
 
 <main class="band" style="padding-top:8px">
   <div class="list" id="list"><p class="empty">Loading events…</p></div>
-  <section class="list tbc" style="margin-top:48px">
-    <h2>Announced, awaiting confirmation</h2>
-    <p class="sub">These have been listed by promoters or the press, but the date or venue hasn't been confirmed yet. They move up to the main calendar once they are.</p>
-    <div id="tbc"></div>
-  </section>
 </main>
-
 <section class="card-band band">
   <div class="cgrid">
     <div>
@@ -186,6 +200,25 @@ footer p{max-width:60em;margin:0 0 8px}
     <img class="cardimg" src="card.webp" width="900" height="986" alt="Raenest Visa Platinum card" loading="lazy">
   </div>
 </section>
+
+<section class="band" aria-labelledby="tbch">
+  <div class="list tbc">
+    <h2 id="tbch">Announced, awaiting confirmation</h2>
+    <p class="sub">These have been listed by promoters or the press, but the date or venue hasn't been confirmed yet. They move up to the main calendar once they are.</p>
+    <div id="tbc"></div>
+  </div>
+</section>
+
+
+<button class="fab" id="fab" aria-haspopup="dialog" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search &amp; filter<b id="fabn"></b></button>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheett" aria-hidden="true">
+  <div class="sheetbg" id="sheetbg"></div>
+  <div class="sheetp">
+    <div class="sheeth"><strong id="sheett">Search &amp; filter</strong><button class="sheetx" id="sheetx" aria-label="Close">&times;</button></div>
+    <div id="sheetslot"></div>
+    <button class="cta sheetgo" id="sheetgo">Show events</button>
+  </div>
+</div>
 
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt" aria-hidden="true">
   <div class="popbox" id="popbox" tabindex="-1">
@@ -269,7 +302,7 @@ function renderStats(){
   const u=data.updated?new Date(data.updated+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
   document.getElementById('updated').textContent=u?`Last checked for new events on ${u}.`:'';
 }
-function render(){renderCal();renderList()}
+function render(){renderCal();renderList();if(typeof syncFab==="function")syncFab()}
 document.getElementById('days').addEventListener('click',e=>{
   const b=e.target.closest('.day');if(!b||b.dataset.n==='0')return;
   const d=+b.dataset.d;st.day=st.day===d?null:d;render();
@@ -299,6 +332,18 @@ document.getElementById('popcta').addEventListener('click',()=>setTimeout(closeP
 pop.addEventListener('click',e=>{if(e.target===pop)closePop()});
 document.addEventListener('keydown',e=>{if(!pop.classList.contains('on'))return;if(e.key==='Escape')closePop();if(e.key==='Tab'){const f=[document.getElementById('popx'),document.getElementById('popcta')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 document.querySelector('.card-band .cta').addEventListener('click',mark);
+const bar=document.getElementById('bar'),nav=document.querySelector('nav.bar'),slot=document.getElementById('sheetslot'),sheet=document.getElementById('sheet'),mq=matchMedia('(max-width:700px)');
+function placeBar(){const t=mq.matches?slot:nav;if(bar.parentElement!==t)t.appendChild(bar)}
+placeBar();mq.addEventListener?mq.addEventListener('change',placeBar):mq.addListener(placeBar);
+function openSheet(){sheet.classList.add('on');sheet.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('sheetx').focus(),30)}
+function closeSheet(go){sheet.classList.remove('on');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';if(go)document.getElementById('list').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});else document.getElementById('fab').focus()}
+document.getElementById('fab').addEventListener('click',openSheet);
+document.getElementById('sheetx').addEventListener('click',()=>closeSheet(false));
+document.getElementById('sheetbg').addEventListener('click',()=>closeSheet(false));
+document.getElementById('sheetgo').addEventListener('click',()=>closeSheet(true));
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&sheet.classList.contains('on')){e.preventDefault();closeSheet(true)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeSheet(false)});
+function syncFab(){const n=(st.city!=='All')+st.free+st.tix+(st.q?1:0)+(st.day?1:0);const b=document.getElementById('fabn');b.textContent=n;b.classList.toggle('on',n>0);const c=document.querySelectorAll('#list .ev').length;document.getElementById('sheetgo').textContent=c?`Show ${c} event${c===1?'':'s'}`:'No events match';}
 }
 </script>
 </body>
