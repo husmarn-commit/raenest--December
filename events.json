@@ -1,17 +1,1 @@
-{
-  "updated": "2026-12-10",
-  "events": [
-    {
-      "id": "abuja-guards-polo-carnival",
-      "start": "2026-12-01",
-      "end": "2026-12-13",
-      "title": "Abuja Guards Polo Carnival",
-      "detail": "Two weeks of polo with family activities and music, grand finale on 13 Dec",
-      "venue": "Guards Polo Club",
-      "city": "Abuja",
-      "status": "confirmed",
-      "info": "https://www.thisdaylive.com/2026/11/30/40-teams-to-compete-in-abuja-guards-polo-carnival/",
-      "family": true
-    }
-  ]
-}
+{"updated":"2026-12-10","events":[]}
