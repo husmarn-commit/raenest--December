@@ -106,6 +106,8 @@ def build(d, h):
         pat = re.compile(rf'(<!--static:{name}-->).*?(<!--/static:{name}-->)', re.S)
         if not pat.search(h): fail(f'index.html is missing the <!--static:{name}--> markers')
         h = pat.sub(lambda m: m.group(1) + body + m.group(2), h, count=1)
+    if not h.lstrip().lower().startswith('<!doctype html>') or len(re.findall(r'<head[\s>]', h, re.I)) != 1 or h.lower().count('</html>') != 1:
+        fail('index.html has extra wrapper markup (more than one <head> or </html>, or it does not start with <!DOCTYPE html>). Link previews break when this happens. Restore it from the last good commit')
     pat = re.compile(r'(<script type="application/json" id="seed">).*?(</script>)', re.S)
     if not pat.search(h): fail('index.html is missing the seed script')
     h = pat.sub(lambda m: m.group(1) + seed + m.group(2), h, count=1)
