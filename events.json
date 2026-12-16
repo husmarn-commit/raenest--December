@@ -1,1 +1,359 @@
-PLACEHOLDER_EVENTS
+{
+ "updated": "2026-12-16",
+ "events": [
+  {
+   "id": "kids-mega-funfair-ikorodu",
+   "start": "2026-12-01",
+   "title": "Kids Mega Funfair and Christmas Tradefair",
+   "detail": "Rides, games and a Christmas market for children, from 10am",
+   "venue": "Captain Bar Football Field, Eyinle Lucky Fiber, Ikorodu",
+   "city": "Lagos",
+   "ticketNote": "₦2,500 early bird, ₦5,000 at the gate",
+   "info": "https://allevents.in/lagos/kids-mega-funfair-and-christmas-tradefair",
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "abuja-xmas-fair",
+   "start": "2026-12-01",
+   "end": "2026-12-03",
+   "title": "Abuja Xmas Fair 2026",
+   "detail": "Christmas shopping, food and fun, running since 27 Nov. Free entry",
+   "venue": "Old Parade Ground, Area 10",
+   "city": "Abuja",
+   "free": true,
+   "info": "https://www.visitabuja.org/event/abuja-xmas-fair-2026/",
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "lagos-biennial",
+   "start": "2026-12-01",
+   "end": "2026-12-06",
+   "title": "Lagos Biennial 2026: The Museum of Things Unseen",
+   "detail": "Contemporary art across Eko Atlantic, running since 14 Nov",
+   "venue": "Eko Atlantic City",
+   "city": "Lagos",
+   "ticketNote": "Access details at lagos-biennial.org",
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "abuja-guards-polo-carnival",
+   "start": "2026-12-01",
+   "end": "2026-12-13",
+   "title": "Abuja Guards Polo Carnival",
+   "detail": "Two weeks of polo with family activities and music, grand finale on 13 Dec",
+   "venue": "Guards Polo Club",
+   "city": "Abuja",
+   "status": "confirmed",
+   "info": "https://www.thisdaylive.com/2026/11/30/40-teams-to-compete-in-abuja-guards-polo-carnival/",
+   "family": true
+  },
+  {
+   "id": "ibom-christmas-unplugged",
+   "start": "2026-12-01",
+   "title": "Ibom Christmas Unplugged 4.0",
+   "detail": "Akwa Ibom's Christmas village: carols, Ibom Kitchen food, shows from all 31 LGAs. Open 30 Nov to 1 Jan, free entry",
+   "venue": "Akwa Ibom Christmas Village, Unity Park, Uyo",
+   "city": "Uyo",
+   "status": "confirmed",
+   "end": "2026-12-31",
+   "free": true,
+   "family": true,
+   "info": "https://ibomfest.akwaibomstate.gov.ng/"
+  },
+  {
+   "id": "discarded-beauty",
+   "start": "2026-12-02",
+   "title": "Discarded Beauty",
+   "detail": "Exhibition, on the Lagos State December 2026 calendar",
+   "venue": "J. Randle Centre",
+   "city": "Lagos",
+   "status": "confirmed",
+   "end": "2026-12-08"
+  },
+  {
+   "id": "ke-dezemba",
+   "start": "2026-12-03",
+   "title": "Ke Dezemba",
+   "detail": "Groove Station opens Lagos in December with amapiano and 3-step, 9pm",
+   "venue": "Location shared with ticket holders",
+   "city": "Lagos",
+   "status": "confirmed",
+   "ticket": "https://www.jetronticket.com/ke-dezemba"
+  },
+  {
+   "id": "ef-moon-lagos",
+   "start": "2026-12-04",
+   "title": "Ef Moon Live in Lagos",
+   "detail": "Live music night, from 9pm",
+   "venue": "The Good Village, Lekki",
+   "city": "Lagos",
+   "ticket": "https://www.jetronticket.com/eefmoonliveinlagos",
+   "status": "confirmed"
+  },
+  {
+   "id": "mov3e",
+   "start": "2026-12-04",
+   "title": "MOV3E",
+   "detail": "Rave night",
+   "venue": "Venue to be announced",
+   "city": "Lagos",
+   "status": "confirmed"
+  },
+  {
+   "id": "piano-therapy",
+   "start": "2026-12-04",
+   "title": "Piano Therapy",
+   "detail": "Piano Therapy with Aniko",
+   "venue": "Venue to be announced",
+   "city": "Lagos",
+   "status": "confirmed"
+  },
+  {
+   "id": "the-experience-21",
+   "start": "2026-12-04",
+   "title": "The Experience 21",
+   "detail": "The all-night gospel concert returns for its 21st edition",
+   "venue": "Tafawa Balewa Square",
+   "city": "Lagos",
+   "ticketNote": "Open to all, no ticket listed",
+   "status": "confirmed"
+  },
+  {
+   "id": "victony-abuja",
+   "start": "2026-12-04",
+   "title": "Victony: The Bonfire Experience",
+   "detail": "Victony live, 9pm. Tickets from ₦18,500",
+   "venue": "Venue TBC",
+   "city": "Abuja",
+   "status": "confirmed",
+   "ticket": "https://mainlandblockparty.com/event/capital-blockparty-the-bonfire-experience/"
+  },
+  {
+   "id": "aso-oke-festival",
+   "start": "2026-12-04",
+   "end": "2026-12-05",
+   "title": "Aso-Oke Festival",
+   "detail": "A celebration of Yoruba woven cloth and fashion",
+   "venue": "J. Randle Centre",
+   "city": "Lagos",
+   "status": "confirmed",
+   "family": true,
+   "ticket": "https://www.eventbrite.com/e/aso-oke-fest-2026-tickets-2004472781047"
+  },
+  {
+   "id": "ayo-maff",
+   "start": "2026-12-05",
+   "title": "Ayo Maff: The Highstar Concert",
+   "detail": "Ayo Maff's first headline concert, from 5pm",
+   "venue": "The Lekki Coliseum",
+   "city": "Lagos",
+   "status": "confirmed",
+   "ticket": "https://tix.africa/discover/ayomaff"
+  },
+  {
+   "id": "green-gardens-carnival",
+   "start": "2026-12-05",
+   "title": "Green Gardens Carnival 2026",
+   "detail": "A day carnival from 11am",
+   "venue": "Green Gardens & Events Complex",
+   "city": "Abuja",
+   "info": "https://www.visitabuja.org/event/green-gardens-carnival-2026/",
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "kerrygold-christmas-fest",
+   "start": "2026-12-05",
+   "title": "Kerrygold Milk & Magic Christmas Fest",
+   "detail": "Santa's Grotto, games and treats for the whole family. Registration is now full",
+   "venue": "Ikeja City Mall",
+   "city": "Lagos",
+   "free": true,
+   "status": "confirmed",
+   "family": true,
+   "ticket": "https://milkandmagicfest.com/",
+   "soldOut": true
+  },
+  {
+   "id": "pressure-haus",
+   "start": "2026-12-05",
+   "title": "Pressure Haus",
+   "detail": "Niniola and Zinoleesky live",
+   "venue": "Edmark Food Court, Ikeja",
+   "city": "Lagos",
+   "status": "confirmed",
+   "info": "https://www.arise.tv/detty-december-lagos-concerts-and-festivals-to-look-out-for-this-december/"
+  },
+  {
+   "id": "raveoween-5",
+   "start": "2026-12-05",
+   "title": "Raveoween: Blind Rave II",
+   "detail": "Edition XX of the underground electronic rave, 10pm",
+   "venue": "Venue to be announced",
+   "city": "Lagos",
+   "status": "confirmed",
+   "ticket": "https://raveoween.com/events/blind-rave-ii"
+  },
+  {
+   "id": "red-bull-spin-it-loud",
+   "start": "2026-12-05",
+   "title": "Red Bull Spin It Loud National Final",
+   "detail": "DJs battle it out with track selection",
+   "venue": "Poolhouse Ikoyi",
+   "city": "Lagos",
+   "ticket": "https://tix.africa/discover/red-bull-spin-it-loud-national-final",
+   "status": "confirmed",
+   "soldOut": true
+  },
+  {
+   "id": "simi",
+   "start": "2026-12-05",
+   "title": "Simi Live in Concert",
+   "detail": "Simi and The Banjos, 6 to 11pm. ₦30,000",
+   "venue": "Livespot Entertainment Center, Ikate, Lekki",
+   "city": "Lagos",
+   "status": "confirmed",
+   "ticket": "https://iamsimi.pv.pro/events/simi-live-lagos"
+  },
+  {
+   "id": "st-gregorys-funfair",
+   "start": "2026-12-05",
+   "title": "St Gregory's College Christmas Funfair",
+   "detail": "Games, funfair attractions, food and music, 10am to 4pm",
+   "venue": "18/19 St Gregory's College Road, Ikoyi",
+   "city": "Lagos",
+   "ticket": "https://tix.africa/discover/st-gregory-s-college-christmas-funfair",
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "victony-ph",
+   "start": "2026-12-05",
+   "title": "Victony: The Bonfire Experience",
+   "detail": "Victony live, 9pm. Tickets from ₦7,500",
+   "venue": "Venue TBC",
+   "city": "Port Harcourt",
+   "status": "confirmed",
+   "ticket": "https://mainlandblockparty.com/event/garden-blockparty-the-bonfire-experience/"
+  },
+  {
+   "id": "wear-nigeria",
+   "start": "2026-12-05",
+   "title": "Wear Nigeria",
+   "detail": "Nigerian fashion, textiles and culture, 5 to 9pm",
+   "venue": "The Grand Ballroom, Lagos Oriental Hotel",
+   "city": "Lagos",
+   "status": "confirmed",
+   "ticket": "https://tix.africa/discover/wear-nigeria-2026"
+  },
+  {
+   "id": "v8-evening",
+   "start": "2026-12-05",
+   "title": "Euphoria: V8 by The Group Collective",
+   "detail": "22 hours on one beach, from 2pm",
+   "venue": "Beach venue, details on ticket page",
+   "city": "Lagos",
+   "status": "confirmed",
+   "end": "2026-12-06",
+   "ticket": "https://www.clooza.com/en/events/THEGROUPCOLLECTIVE"
+  },
+  {
+   "id": "abula-festival",
+   "start": "2026-12-06",
+   "title": "Abula Festival: Detty December Edition",
+   "detail": "Food and music festival",
+   "venue": "J.K. Randle Road, Onikan",
+   "city": "Lagos",
+   "ticket": "https://tix.africa/discover/abulafestivalnawoanwo",
+   "status": "confirmed"
+  },
+  {
+   "id": "muson-christmas",
+   "start": "2026-12-06",
+   "title": "An Enchanted Christmas Concert",
+   "detail": "MUSON Choir and Orchestra, conducted by Sir Emeka Nwokedi, 6pm",
+   "venue": "Shell Zenith Bank Hall, MUSON Centre, Onikan",
+   "city": "Lagos",
+   "ticket": "https://eticketsolutions.com/event/ticket-group?id=20706",
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "calabar-final-dry-run",
+   "start": "2026-12-06",
+   "title": "Carnival Calabar final dry run",
+   "detail": "The bands rehearse on the streets ahead of carnival week",
+   "venue": "Carnival route",
+   "city": "Calabar",
+   "free": true,
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "daystar-christmas-concert",
+   "start": "2026-12-06",
+   "title": "Daystar Christmas Concert",
+   "detail": "Carols and Christmas music, 5pm",
+   "venue": "Daystar Christian Centre, Oregun, Ikeja",
+   "city": "Lagos",
+   "free": true,
+   "info": "https://allevents.in/lagos/daystar-christmas-concert/200031042647556",
+   "status": "confirmed",
+   "family": true
+  },
+  {
+   "id": "evado-promise-land",
+   "start": "2026-12-06",
+   "title": "Evado: The Promise Land Concert",
+   "detail": "Evado performs his album Promise Land, with Audiomack",
+   "venue": "Michael Okpara Square",
+   "city": "Enugu",
+   "status": "confirmed"
+  },
+  {
+   "id": "living-loud",
+   "start": "2026-12-06",
+   "title": "Living Loud, The Concert",
+   "detail": "An evening concert",
+   "venue": "Landmark Centre, Victoria Island",
+   "city": "Lagos",
+   "ticket": "https://tix.africa/discover/living-loud",
+   "status": "confirmed"
+  },
+  {
+   "id": "lagos-culture-village",
+   "start": "2026-12-16",
+   "end": "2026-12-20",
+   "title": "Lagos Culture Village",
+   "detail": "Five-day state festival of food, fashion, music, arts and a night market, themed One Village, One People, One Rhythm",
+   "venue": "JuicyLagos, 32B Musa Yar’Adua Street, Victoria Island",
+   "city": "Lagos",
+   "status": "confirmed",
+   "family": true,
+   "info": "https://www.thetimes.com.ng/2026/12/detty-december-lagos-to-host-five-day-culture-festival/"
+  },
+  {
+   "id": "faceless-nights-lagos",
+   "start": "2026-12-21",
+   "title": "Faceless Nights in Lagos",
+   "detail": "Rooftop party with diaspora and local DJs, Afrobeats to Amapiano, from 10pm",
+   "venue": "The View Rooftop, Twinwaters",
+   "city": "Lagos",
+   "status": "confirmed",
+   "ticket": "https://www.jetronticket.com/faceless"
+  },
+  {
+   "id": "lit-rave",
+   "start": "2026-12-28",
+   "title": "Lit Rave",
+   "detail": "Lit Gang party with DJ sets and side attractions, from 8pm",
+   "venue": "HIGHSTREET",
+   "city": "Lagos",
+   "status": "confirmed",
+   "ticket": "https://www.jetronticket.com/lit-rave"
+  }
+ ]
+}
