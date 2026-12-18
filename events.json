@@ -405,6 +405,31 @@
    "ticket": "https://tix.dot360.co/event/ahaccii-maiduguri-rising"
   },
   {
+   "id": "lagos-christmas-village",
+   "start": "2026-12-10",
+   "end": "2026-12-31",
+   "title": "Lagos Christmas Village",
+   "detail": "Rides, games and festive fun, Tuesday to Sunday, 12pm to 8pm. Kids from ₦2,500, adults from ₦5,000. Runs to 10 January",
+   "venue": "Teslim Balogun Stadium (West Gate), Surulere",
+   "city": "Lagos",
+   "status": "confirmed",
+   "ticket": "https://tickets.christmasinlagos.com/?src=website",
+   "info": "https://christmasinlagos.com/",
+   "family": true
+  },
+  {
+   "id": "auldon-santas-grotto",
+   "start": "2026-12-10",
+   "end": "2026-12-31",
+   "title": "Auldon Toys Santa's Grotto",
+   "detail": "Meet Santa with the kids. ₦25,000 per child early bird, up to two adults free. Runs to 3 January",
+   "venue": "Auldon Toys Experience Centre, Lekki Phase 1",
+   "city": "Lagos",
+   "status": "confirmed",
+   "info": "https://leadership.ng/christmas-2026-three-santa-grottos-and-festive-worlds-to-visit-in-lagos-2/",
+   "family": true
+  },
+  {
    "id": "future-fest-day1",
    "start": "2026-12-11",
    "title": "Future Fest '26: Day 1",
@@ -620,6 +645,18 @@
    "city": "Lagos",
    "status": "confirmed",
    "info": "https://www.thisdaylive.com/2026/12/05/upbeat-woos-audiences-with-immersive-recreation-ahead-of-2026-annual-festival/",
+   "family": true
+  },
+  {
+   "id": "evergreen-christmas-world",
+   "start": "2026-12-12",
+   "end": "2026-12-31",
+   "title": "Evergreen Christmas World",
+   "detail": "A festive Christmas world with a Santa grotto for families. Runs to 8 January",
+   "venue": "Wonderland, 42 Alfred Rewane Road, Ikoyi",
+   "city": "Lagos",
+   "status": "confirmed",
+   "info": "https://leadership.ng/christmas-2026-three-santa-grottos-and-festive-worlds-to-visit-in-lagos-2/",
    "family": true
   },
   {
@@ -1177,11 +1214,12 @@
    "id": "black-coffee-this-is-me",
    "start": "2026-12-19",
    "title": "THIS IS ME: Black Coffee",
-   "detail": "12-hour Afrohouse party with Black Coffee, Caiiro b2b Enoo Napa, Massuma and more",
-   "venue": "Venue to be announced",
+   "detail": "12-hour Afrohouse party with Black Coffee, Caiiro b2b Enoo Napa, Massuma and more, from 4pm",
+   "venue": "Eko Atlantic, Victoria Island",
    "city": "Lagos",
    "status": "confirmed",
-   "info": "https://ra.co/news/86343"
+   "info": "https://ra.co/news/86343",
+   "ticketNote": "Tickets on Awari, from ₦50,000"
   },
   {
    "id": "pop-up-market",
